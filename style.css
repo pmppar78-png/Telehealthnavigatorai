@@ -1331,3 +1331,48 @@ a.chat-back-link,
 .hero-ai-cta .hero-cta {
   margin-top: 0;
 }
+
+/* Layout fix 2027-01-01 */
+/* Comparison tables on guide pages use inline light header backgrounds; the inherited near-white text was unreadable. */
+.legal-section table th {
+  color: #111827;
+}
+
+/* Phone: stacked cards for wrapped tables. The first cell of each row is the row title, so it needs no repeated label. */
+@media (max-width: 640px) {
+  /* Inline cell padding on guide tables overrode the side-by-side label gutter, so labels sat on top of values.
+     Stack the column label above each value instead. */
+  .table-wrapper td {
+    padding: 0.5rem !important;
+  }
+  .table-wrapper td::before {
+    position: static;
+    display: block;
+    width: auto;
+    padding-right: 0;
+    margin-bottom: 0.15rem;
+  }
+  .table-wrapper td:first-child {
+    font-weight: 700;
+  }
+  .table-wrapper td:first-child::before {
+    content: none;
+  }
+  .table-wrapper td::before {
+    color: #cbd5e1;
+    font-size: 0.875rem;
+  }
+
+  /* Homepage section navigation: show every link instead of hiding links in a sideways scroll row. */
+  .section-nav {
+    overflow-x: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .section-nav-inner {
+    width: auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+}
