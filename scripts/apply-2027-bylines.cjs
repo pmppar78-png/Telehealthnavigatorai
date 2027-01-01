@@ -45,14 +45,14 @@ function processLabels(input, rel) {
      }
      const comma = new RegExp(', Checked ' + RAW + '$', 'i');
      const paren = new RegExp(' \\(Checked ' + RAW + '\\)$', 'i');
-     if (comma.test(inner)) return '<h2>' + inner.replace(comma, ', 2027 Edition') + '</h2>';
-     if (paren.test(inner)) return '<h2>' + inner.replace(paren, ' (2027 Edition)') + '</h2>';
+     if (comma.test(inner)) return '<h2>' + inner.replace(comma, '') + '</h2>';
+     if (paren.test(inner)) return '<h2>' + inner.replace(paren, '') + '</h2>';
      return all;
    });
-   s = s.replace(new RegExp('<p>(?:Checked|Sources as of) ' + DATE + '\\.</p>', 'g'), '<p>2027 Edition. See the sources for their dates.</p>');
+   s = s.replace(new RegExp('<p>(?:Checked|Sources as of) ' + DATE + '\\.</p>', 'g'), '<!--moved-check-line-->');
    if (rel === 'state-telehealth-resources.html') {
      s = s.replace(/(<caption class="map-subtitle"[^>]*>Psychology boards and PSYPACT status for the 50 states and the District of Columbia\. )Checked October 22, 2026\. Not a legal opinion\.<\/caption>/g,
-       '$12027 Edition. Not a legal opinion.</caption>');
+       '$1Not a legal opinion.</caption>');
    }
    return s;
  }).join('');
@@ -79,7 +79,7 @@ function processHTML(input, rel) {
    for(const m of original.matchAll(new RegExp('<p>(?:Checked|Sources as of) ('+DATE+')\\.</p>','g'))){
      add('Recorded check for this source list',m[1],true);
    }
-   if(rel==='guide-telehealth-laws-by-state.html' && !original.includes('Checked <time datetime="2026-10-29">October 29, 2026</time>.') && original.includes('<p>2027 Edition. See the sources below for their dates.</p>')){
+   if(rel==='guide-telehealth-laws-by-state.html' && !original.includes('Checked <time datetime="2026-10-29">October 29, 2026</time>.') && original.includes('<!--moved-check-line-->')){
      add('Recorded check for this source list','October 29, 2026',true);
    }
  }
@@ -95,7 +95,7 @@ function processHTML(input, rel) {
    const entry='<li>'+item.label+': original check date '+item.date+'.</li>';
    let pos=-1;
    if(item.local){
-     const re=/<p>2027 Edition\. See the sources(?: below)? for their dates\.<\/p>\s*<ul\b[^>]*>/g;
+     const re=new RegExp('<!--moved-check-line-->\\s*<ul\\b[^>]*>','g');
      const matches=[...s.matchAll(re)];
      const m=matches[localIndex++];
      if(m)pos=s.indexOf('</ul>',m.index+m[0].length);
@@ -114,7 +114,7 @@ function processHTML(input, rel) {
    if(pos<0)throw new Error('No source list for moved date in '+rel+': '+item.label);
    s=s.slice(0,pos)+entry+s.slice(pos);
  }
- return s;
+ return s.replace(/<!--moved-check-line-->/g,'');
 }
 
 function run() {
