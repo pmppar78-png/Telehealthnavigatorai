@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "sh scripts/decode-images.sh"
+  command = "sh scripts/decode-images.sh && node scripts/apply-2027-labels.cjs"
 
 [build.processing]
   skip_processing = false
