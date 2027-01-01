@@ -463,6 +463,7 @@
       </ul>
 
       <h3>In-Network vs. Out-of-Network</h3>
+      <div class="table-wrapper">
       <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
         <tr style="background: var(--gray-100);">
           <th style="padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--gray-300);">Factor</th>
@@ -470,26 +471,27 @@
           <th style="padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--gray-300);">Out-of-Network</th>
         </tr>
         <tr>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Copay/Coinsurance</td>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Lower ($20-$50)</td>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Higher (40-60% of cost)</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="Factor">Copay/Coinsurance</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="In-Network">Lower ($20-$50)</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="Out-of-Network">Higher (40-60% of cost)</td>
         </tr>
         <tr>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Deductible</td>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Often lower or waived</td>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Usually applies first</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="Factor">Deductible</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="In-Network">Often lower or waived</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="Out-of-Network">Usually applies first</td>
         </tr>
         <tr>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Billing</td>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Direct billing to insurance</td>
-          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Often requires reimbursement</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="Factor">Billing</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="In-Network">Direct billing to insurance</td>
+          <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);" data-label="Out-of-Network">Often requires reimbursement</td>
         </tr>
         <tr>
-          <td style="padding: 0.75rem;">Balance Billing</td>
-          <td style="padding: 0.75rem;">Not allowed</td>
-          <td style="padding: 0.75rem;">May be charged extra</td>
+          <td style="padding: 0.75rem;" data-label="Factor">Balance Billing</td>
+          <td style="padding: 0.75rem;" data-label="In-Network">Not allowed</td>
+          <td style="padding: 0.75rem;" data-label="Out-of-Network">May be charged extra</td>
         </tr>
       </table>
+      </div>
       <p>
         Balance billing is the bill for the gap between what the provider charges and the plan's allowed amount. HealthCare.gov's example: a $100 charge against a $70 allowed amount can leave you owing the other $30, while a preferred (in-network) provider may not balance bill you for covered services (<a href="https://www.healthcare.gov/glossary/balance-billing/" target="_blank" rel="noopener noreferrer">HealthCare.gov glossary</a>). For what those amounts add up to over a month, compared with cash-pay subscriptions, see the <a href="/guide-telehealth-costs-insurance">cost guide's worked examples</a>.
       </p>
