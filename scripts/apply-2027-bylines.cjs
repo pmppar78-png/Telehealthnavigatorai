@@ -21,7 +21,7 @@ function byline(inner) {
  }).join('');
 }
 
-function processHTML(input, rel) {
+function processLabels(input, rel) {
  const chunks = input.split(/(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>)/i);
  return chunks.map((chunk, i) => {
    if (i % 2 === 1) return chunk;
@@ -56,6 +56,65 @@ function processHTML(input, rel) {
    }
    return s;
  }).join('');
+}
+
+
+// Preserve every check date removed from a heading or standalone check line.
+// Each date gets its own visible source-list entry for that section; it is not
+// copied onto unrelated sources.
+function processHTML(input, rel) {
+ let s=processLabels(input,rel);
+ const moved=[];
+ const original=input;
+ const add=(label,date,local)=>moved.push({label,date:date.replace(/<[^>]+>/g,''),local:!!local});
+
+ for(const m of original.matchAll(/<h2>([^<]*)<\/h2>/g)){
+   const d=m[1].match(new RegExp(', Checked ('+RAW+')$| \\(Checked ('+RAW+')\\)$|^Prices checked ('+RAW+')$','i'));
+   if(d){
+     const label=m[1].slice(0,d.index).trim() || 'Prices';
+     add('Section “'+(label || 'Prices')+'”',d[1]||d[2]||d[3],false);
+   }
+ }
+ if(rel!=='trust-template.html'){
+   for(const m of original.matchAll(new RegExp('<p>(?:Checked|Sources as of) ('+DATE+')\\.</p>','g'))){
+     add('Recorded check for this source list',m[1],true);
+   }
+   if(rel==='guide-telehealth-laws-by-state.html' && !original.includes('Checked <time datetime="2026-10-29">October 29, 2026</time>.') && original.includes('<p>2027 Edition. See the sources below for their dates.</p>')){
+     add('Recorded check for this source list','October 29, 2026',true);
+   }
+ }
+ if(rel==='guide-telehealth-laws-by-state.html'){
+   add('Federal telehealth information in this guide','October 22, 2026',false);
+ }
+ if(rel==='state-telehealth-resources.html' && original.includes('Checked October 22, 2026. Not a legal opinion.')){
+   add('Psychology boards and PSYPACT status table','October 22, 2026',false);
+ }
+
+ let localIndex=0;
+ for(const item of moved){
+   const entry='<li>'+item.label+': original check date '+item.date+'.</li>';
+   let pos=-1;
+   if(item.local){
+     const re=/<p>2027 Edition\. See the sources(?: below)? for their dates\.<\/p>\s*<ul\b[^>]*>/g;
+     const matches=[...s.matchAll(re)];
+     const m=matches[localIndex++];
+     if(m)pos=s.indexOf('</ul>',m.index+m[0].length);
+   }else if(rel==='state-telehealth-resources.html'){
+     const h=s.indexOf('<h3>How this table was sourced</h3>');
+     if(h>=0)pos=s.indexOf('</ul>',h);
+   }else{
+     const heads=[...s.matchAll(/<h2[^>]*>\s*(?:Sources|References)\s*<\/h2>\s*<ul\b[^>]*>/gi)];
+     const h=heads[heads.length-1];
+     if(h){
+       const after=h.index+h[0].length;
+       pos=s.indexOf('</ul>',after);
+     }
+   }
+   if(pos>=0 && s.includes(entry))continue;
+   if(pos<0)throw new Error('No source list for moved date in '+rel+': '+item.label);
+   s=s.slice(0,pos)+entry+s.slice(pos);
+ }
+ return s;
 }
 
 function run() {
