@@ -1334,8 +1334,16 @@ a.chat-back-link,
 
 /* Layout fix 2027-01-01 */
 /* Comparison tables on guide pages use inline light header backgrounds; the inherited near-white text was unreadable. */
-.legal-section table th {
+/* Dark heading text only on header rows that are actually light.
+   Dark headers (data tables, state tables, row titles) keep the site's light heading color. */
+.legal-section table tr[style*="#f0f0f0"] th,
+.legal-section table tr[style*="#f4f6f8"] th,
+.legal-section table tr[style*="--gray-100"] th {
   color: #111827;
+}
+/* These header rows ask for a light gray background, but the variable was never defined. */
+:root {
+  --gray-100: #f3f4f6;
 }
 
 /* Phone: stacked cards for wrapped tables. The first cell of each row is the row title, so it needs no repeated label. */
