@@ -1349,24 +1349,25 @@ a.chat-back-link,
 /* Phone: stacked cards for wrapped tables. The first cell of each row is the row title, so it needs no repeated label. */
 @media (max-width: 640px) {
   /* Inline cell padding on guide tables overrode the side-by-side label gutter, so labels sat on top of values.
-     Stack the column label above each value instead. */
-  .table-wrapper td {
+     Stack the column label above each value instead.
+     Scoped away from .state-table and .comparison-table, which keep their own side-by-side phone labels. */
+  .table-wrapper table:not(.state-table):not(.comparison-table) td {
     padding: 0.5rem !important;
   }
-  .table-wrapper td::before {
+  .table-wrapper table:not(.state-table):not(.comparison-table) td::before {
     position: static;
     display: block;
     width: auto;
     padding-right: 0;
     margin-bottom: 0.15rem;
   }
-  .table-wrapper td:first-child {
+  .table-wrapper table:not(.state-table):not(.comparison-table) td:first-child {
     font-weight: 700;
   }
-  .table-wrapper td:first-child::before {
+  .table-wrapper table:not(.state-table):not(.comparison-table) td:first-child::before {
     content: none;
   }
-  .table-wrapper td::before {
+  .table-wrapper table:not(.state-table):not(.comparison-table) td::before {
     color: #cbd5e1;
     font-size: 0.875rem;
   }
